@@ -1,0 +1,248 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 30% 99%;
+    --foreground: 220 20% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 14%;
+
+    --primary: 28 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 30 20% 96%;
+    --secondary-foreground: 220 20% 14%;
+
+    --muted: 30 15% 95%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 43 96% 56%;
+    --accent-foreground: 220 20% 14%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 20% 90%;
+    --input: 30 20% 90%;
+    --ring: 28 100% 50%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 28 100% 50%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 28 100% 50%;
+    --sidebar-accent: 28 100% 56%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 28 80% 55%;
+    --sidebar-ring: 43 96% 56%;
+
+    --saffron: 28 100% 50%;
+    --saffron-light: 30 100% 95%;
+    --saffron-glow: 28 100% 50%;
+    --gold: 43 96% 56%;
+    --gold-light: 43 80% 90%;
+    --navy: 220 30% 18%;
+
+    --glass-bg: 0 0% 100% / 0.7;
+    --glass-border: 0 0% 100% / 0.3;
+    --glass-shadow: 28 100% 50% / 0.08;
+
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 30 20% 95%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 30 20% 95%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 30 20% 95%;
+
+    --primary: 28 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 16%;
+    --secondary-foreground: 30 20% 95%;
+
+    --muted: 220 15% 16%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 43 96% 56%;
+    --accent-foreground: 220 20% 10%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 28 100% 50%;
+
+    --sidebar-background: 220 25% 10%;
+    --sidebar-foreground: 30 20% 90%;
+    --sidebar-primary: 28 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 20% 16%;
+    --sidebar-accent-foreground: 30 20% 95%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 43 96% 56%;
+
+    --saffron: 28 100% 50%;
+    --saffron-light: 28 40% 15%;
+    --saffron-glow: 28 100% 50%;
+    --gold: 43 96% 56%;
+    --gold-light: 43 40% 18%;
+    --navy: 220 30% 8%;
+
+    --glass-bg: 220 20% 12% / 0.8;
+    --glass-border: 220 15% 25% / 0.5;
+    --glass-shadow: 0 0% 0% / 0.3;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow:
+      0 4px 24px -4px hsl(var(--glass-shadow)),
+      0 1px 2px hsl(0 0% 0% / 0.04);
+  }
+
+  .saffron-gradient {
+    background: linear-gradient(135deg, hsl(28 100% 50%), hsl(28 90% 42%), hsl(20 85% 35%));
+  }
+
+  .saffron-glow {
+    box-shadow: 0 0 20px -4px hsl(28 100% 50% / 0.35);
+  }
+
+  .gold-shimmer {
+    background: linear-gradient(90deg, hsl(43 96% 56%), hsl(38 90% 65%), hsl(43 96% 56%));
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px -8px hsl(var(--glass-shadow));
+  }
+
+  .logo-hindi {
+    font-family: 'Noto Sans Devanagari', serif;
+    font-weight: 800;
+    color: hsl(var(--saffron));
+  }
+
+  .logo-english {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    color: hsl(var(--navy));
+  }
+
+  .dark .logo-english {
+    color: hsl(var(--gold));
+  }
+
+  .priority-high {
+    @apply bg-red-500/10 text-red-600 border-red-500/20;
+    box-shadow: 0 0 8px hsl(0 84% 60% / 0.2);
+  }
+  .priority-medium {
+    @apply bg-orange-500/10 text-orange-600 border-orange-500/20;
+  }
+  .priority-low {
+    @apply bg-green-500/10 text-green-600 border-green-500/20;
+  }
+
+  .btn-saffron {
+    @apply text-primary-foreground font-semibold;
+    background: linear-gradient(135deg, hsl(28 100% 50%), hsl(24 90% 45%));
+    box-shadow: 0 4px 14px -3px hsl(28 100% 50% / 0.4);
+    transition: all 0.3s ease;
+  }
+  .btn-saffron:hover {
+    box-shadow: 0 6px 20px -3px hsl(28 100% 50% / 0.5);
+    transform: translateY(-1px);
+  }
+
+  .floating-label {
+    @apply absolute left-3 transition-all duration-200 pointer-events-none;
+    top: 50%;
+    transform: translateY(-50%);
+    color: hsl(var(--muted-foreground));
+  }
+  .floating-label.active {
+    top: 0;
+    transform: translateY(-50%) scale(0.85);
+    color: hsl(var(--primary));
+    background: hsl(var(--card));
+    padding: 0 4px;
+  }
+}
+
+@layer utilities {
+  .text-saffron {
+    color: hsl(var(--saffron));
+  }
+  .bg-saffron-light {
+    background-color: hsl(var(--saffron-light));
+  }
+  .text-gold {
+    color: hsl(var(--gold));
+  }
+  .bg-gold-light {
+    background-color: hsl(var(--gold-light));
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes float-stambh {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-12px) rotate(0.5deg); }
+  50% { transform: translateY(-6px) rotate(0deg); }
+  75% { transform: translateY(-18px) rotate(-0.5deg); }
+}
+
+@keyframes blink-warning {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@keyframes pulse-saffron {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(28 100% 50% / 0.3); }
+  50% { box-shadow: 0 0 0 8px hsl(28 100% 50% / 0); }
+}
+
+@keyframes gradient-bg {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
